@@ -4,6 +4,7 @@ A Python desktop application that turns 99,457 retail transactions from 10 Istan
 revenue analytics, stock-risk classification and reorder recommendations — with a validated data pipeline,
 exact money arithmetic and 226 automated tests.
 
+[![CI](https://github.com/hilalaltunayy/retail-sales-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/hilalaltunayy/retail-sales-analysis/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.14-3776AB?logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/GUI-PySide6%20%28Qt%206%29-41CD52?logo=qt&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2.3-150458?logo=pandas&logoColor=white)
@@ -69,43 +70,33 @@ Layers depend in one direction only. The user interfaces contain no business rul
 
 ```mermaid
 flowchart TB
-    subgraph UI["Presentation"]
-        GUI["Desktop app<br/>src/ui (PySide6, 6 screens)"]
+    subgraph UI["Presentation (no business rules)"]
+        GUI["Desktop app<br/>src/ui · PySide6, 6 screens"]
         CLI["Console menu<br/>src/cli.py"]
     end
-    subgraph REP["Reporting — src/reporting"]
-        SVC["service.py<br/>export_reports, build_tables"]
-        EXP["exports.py / excel.py<br/>CSV, XLSX, atomic writes"]
+    subgraph REP["Reporting · src/reporting"]
+        SVC["service.py<br/>export_reports"]
+        EXP["exports.py · excel.py<br/>CSV, XLSX, atomic writes"]
         CH["charts.py<br/>Matplotlib figures"]
     end
-    subgraph AN["Analysis — src/analysis (pure functions)"]
-        SALES["sales.py<br/>filter, totals, summaries, ranking"]
-        STOCK["stock.py<br/>classification, reorder quantity"]
+    subgraph AN["Analysis · src/analysis (pure functions)"]
+        SALES["sales.py<br/>filters, totals, summaries, ranking"]
+        STOCK["stock.py<br/>status, reorder quantity"]
     end
-    subgraph DATA["Data access — src/data"]
+    subgraph DATA["Data access · src/data"]
         LOAD["loader.py<br/>load_app_data → AppData"]
         MODEL["model.py<br/>key and cardinality checks"]
     end
-    UTIL["src/utils<br/>money · formatting · encoding · search"]
     CSV[("data/*.csv")]
-
-    GUI --> SVC
-    CLI --> SVC
-    GUI --> SALES
-    GUI --> STOCK
-    CLI --> SALES
-    CLI --> STOCK
+    UI --> REP
+    UI --> AN
+    REP --> AN
+    UI --> DATA
+    DATA -- enrich_stock --> AN
+    DATA --> CSV
     SVC --> EXP
     SVC --> CH
-    SVC --> SALES
-    SVC --> STOCK
     LOAD --> MODEL
-    LOAD --> STOCK
-    GUI --> LOAD
-    CLI --> LOAD
-    LOAD --> CSV
-    AN -.-> UTIL
-    REP -.-> UTIL
 ```
 
 ## Data Processing Pipeline
