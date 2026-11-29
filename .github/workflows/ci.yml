@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }}, Windows)
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    env:
+      QT_QPA_PLATFORM: offscreen      # GUI tests run headless
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Static analysis (ruff)
+        run: python -m ruff check .
+
+      - name: Verify data file checksums
+        shell: pwsh
+        run: |
+          $expected = @{
+            "data/raw/customer_shopping_data.csv" = "f14b3afbbac8cf1d373e15c8848a9558a3ea8dffd06c02664d7cd47285edbafd"
+          }
+          foreach ($file in $expected.Keys) {
+            $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+            if ($actual -ne $expected[$file]) { throw "Checksum mismatch: $file ($actual)" }
+            "OK  $file"
+          }
+
+      - name: Run test suite
+        run: python -m pytest -q
