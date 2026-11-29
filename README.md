@@ -71,16 +71,15 @@ Shared helpers in `src/utils` (money in kuruş, Turkish formatting, encoding, se
 
 ```mermaid
 flowchart LR
-    GUI["Desktop app<br/>src/ui · PySide6"] --> REP["Reporting<br/>src/reporting"]
-    CLI["Console menu<br/>src/cli.py"] --> REP
-    GUI --> AN["Analysis<br/>src/analysis"]
-    CLI --> AN
-    REP --> AN
-    GUI --> DATA["Data access<br/>src/data"]
-    CLI --> DATA
-    DATA -->|enrich_stock| AN
-    DATA --> CSV["CSV files<br/>data/"]
+    CSV["CSV files<br/>data/"] --> DATA["Data access<br/>src/data<br/>load + validate"]
+    DATA --> AN["Analysis<br/>src/analysis<br/>pure functions"]
+    AN --> REP["Reporting<br/>src/reporting<br/>CSV · Excel · PNG"]
+    AN --> UI["Desktop app · src/ui<br/>Console · src/cli.py"]
+    REP --> UI
 ```
+
+Arrows show how data flows; imports point the opposite way (the interfaces call reporting, analysis and data
+access, never the reverse).
 
 | Layer | Modules | Responsibility |
 |---|---|---|
