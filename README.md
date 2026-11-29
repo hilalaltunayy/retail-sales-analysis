@@ -67,36 +67,25 @@ All images are captured from the running application by
 ## System Architecture
 
 Layers depend in one direction only. The user interfaces contain no business rules; they call the same functions.
+Shared helpers in `src/utils` (money in kuruş, Turkish formatting, encoding, search) are used by every layer.
 
 ```mermaid
 flowchart TB
-    subgraph UI["Presentation (no business rules)"]
-        GUI["Desktop app<br/>src/ui · PySide6, 6 screens"]
-        CLI["Console menu<br/>src/cli.py"]
-    end
-    subgraph REP["Reporting · src/reporting"]
-        SVC["service.py<br/>export_reports"]
-        EXP["exports.py · excel.py<br/>CSV, XLSX, atomic writes"]
-        CH["charts.py<br/>Matplotlib figures"]
-    end
-    subgraph AN["Analysis · src/analysis (pure functions)"]
-        SALES["sales.py<br/>filters, totals, summaries, ranking"]
-        STOCK["stock.py<br/>status, reorder quantity"]
-    end
-    subgraph DATA["Data access · src/data"]
-        LOAD["loader.py<br/>load_app_data → AppData"]
-        MODEL["model.py<br/>key and cardinality checks"]
-    end
-    CSV[("data/*.csv")]
-    UI --> REP
-    UI --> AN
+    GUI["Desktop app<br/>src/ui · PySide6, 6 screens"]
+    CLI["Console menu<br/>src/cli.py"]
+    REP["Reporting · src/reporting<br/>service, CSV / Excel export, charts"]
+    AN["Analysis · src/analysis<br/>sales.py, stock.py · pure functions"]
+    DATA["Data access · src/data<br/>loader.py validation, model.py key checks"]
+    CSV["CSV files · data/<br/>raw, processed, synthetic"]
+    GUI --> REP
+    CLI --> REP
+    GUI --> AN
+    CLI --> AN
     REP --> AN
-    UI --> DATA
-    DATA -- enrich_stock --> AN
+    GUI --> DATA
+    CLI --> DATA
+    DATA -->|enrich_stock| AN
     DATA --> CSV
-    SVC --> EXP
-    SVC --> CH
-    LOAD --> MODEL
 ```
 
 ## Data Processing Pipeline
