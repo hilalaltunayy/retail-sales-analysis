@@ -70,23 +70,24 @@ Layers depend in one direction only. The user interfaces contain no business rul
 Shared helpers in `src/utils` (money in kuruş, Turkish formatting, encoding, search) are used by every layer.
 
 ```mermaid
-flowchart TB
-    GUI["Desktop app<br/>src/ui · PySide6, 6 screens"]
-    CLI["Console menu<br/>src/cli.py"]
-    REP["Reporting · src/reporting<br/>service, CSV / Excel export, charts"]
-    AN["Analysis · src/analysis<br/>sales.py, stock.py · pure functions"]
-    DATA["Data access · src/data<br/>loader.py validation, model.py key checks"]
-    CSV["CSV files · data/<br/>raw, processed, synthetic"]
-    GUI --> REP
-    CLI --> REP
-    GUI --> AN
+flowchart LR
+    GUI["Desktop app<br/>src/ui · PySide6"] --> REP["Reporting<br/>src/reporting"]
+    CLI["Console menu<br/>src/cli.py"] --> REP
+    GUI --> AN["Analysis<br/>src/analysis"]
     CLI --> AN
     REP --> AN
-    GUI --> DATA
+    GUI --> DATA["Data access<br/>src/data"]
     CLI --> DATA
     DATA -->|enrich_stock| AN
-    DATA --> CSV
+    DATA --> CSV["CSV files<br/>data/"]
 ```
+
+| Layer | Modules | Responsibility |
+|---|---|---|
+| Presentation | `src/ui` (PySide6, 6 screens), `src/cli.py` | Input, display; no business rules |
+| Reporting | `service.py`, `exports.py`, `excel.py`, `charts.py` | Report tables, CSV / Excel / PNG export, atomic writes |
+| Analysis | `sales.py`, `stock.py` | Pure functions: filters, totals, summaries, ranking, stock status, reorder quantity |
+| Data access | `loader.py`, `model.py` | Loading, validation, key and cardinality checks → `AppData` |
 
 ## Data Processing Pipeline
 
