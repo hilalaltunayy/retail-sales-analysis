@@ -1,0 +1,8 @@
+# Statik analiz ayarı (Aşama 3-4): PEP 8 (E, W), hatalar (F), adlandırma (N), olası hatalar (B).
+# B905 (zip strict) bilinçli olarak uygulanmadı: eşleştirilen diziler tasarım gereği eşit uzunlukta.
+line-length = 120
+extend-exclude = ["tools", "Dosyalar"]
+
+[lint]
+select = ["E", "F", "W", "N", "B"]
+ignore = ["B905"]

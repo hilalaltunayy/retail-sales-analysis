@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments (dependencies are pinned in requirements*.txt)
+.venv/
+venv/
+
+# Generated at runtime by the application
+logs/
+outputs/reports/*.csv
+outputs/reports/*.xlsx
+outputs/reports/*.png
+
+# Kaggle archive (identical copy of data/raw/customer_shopping_data.csv; see docs/DATASET.md)
+data/raw/*.zip
+
+# OS / editor / Office temporary files
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.bak
+.vscode/
+.idea/
+.env

@@ -1,0 +1,9 @@
+# Çalışma bağımlılıkları — Windows 11 üzerinde temiz sanal ortamda test edildi (bkz. docs/ENVIRONMENT.md).
+# Kurulum: kurulum.bat  veya  .venv\Scripts\python -m pip install -r requirements.txt
+pandas==2.3.3
+numpy==2.3.5
+matplotlib==3.10.8
+# Yalnız QtCore/QtGui/QtWidgets/QtTest gerekli; tam "PySide6" paketi (WebEngine, Addons) gereksiz.
+PySide6-Essentials==6.12.0
+# Excel (XLSX) raporları; Excel uygulaması gerekmez.
+openpyxl==3.1.5

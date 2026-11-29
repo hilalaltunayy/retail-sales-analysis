@@ -1,0 +1,60 @@
+{
+  "initial_rows": 99457,
+  "rules": [
+    {
+      "rule": "strip_whitespace",
+      "affected_cells": 0
+    }
+  ],
+  "unit_price_variants_per_category": {
+    "Books": 1,
+    "Clothing": 1,
+    "Cosmetics": 1,
+    "Food & Beverage": 1,
+    "Shoes": 1,
+    "Souvenir": 1,
+    "Technology": 1,
+    "Toys": 1
+  },
+  "quarantine_reasons": {},
+  "final_rows": 99457,
+  "quarantined_rows": 0,
+  "dropped_columns": [
+    "customer_id",
+    "gender",
+    "age",
+    "payment_method"
+  ],
+  "raw_sha256": "f14b3afbbac8cf1d373e15c8848a9558a3ea8dffd06c02664d7cd47285edbafd",
+  "raw_unchanged_after_run": true,
+  "clean_file": "data/processed/satis_islemleri.csv",
+  "clean_sha256": "fe2cc4c5f314f562f0179a91204721881d1d5bc63e51d16666706bc21753ded6",
+  "quarantine_sha256": "ad977d48759c07f73daf60849e3acce5f2a7009700f9ccaa6d5e448deb1fe32a",
+  "clean_encoding": {
+    "bytes": 6376597,
+    "utf8_bom": false,
+    "non_ascii_bytes": 89170,
+    "utf8_valid": true,
+    "suspicious_markers": [],
+    "crlf_line_endings": false
+  },
+  "csv_roundtrip_equal": true,
+  "before_after": {
+    "rows": [
+      99457,
+      99457
+    ],
+    "columns": [
+      10,
+      8
+    ],
+    "total_units": [
+      298712,
+      298712
+    ],
+    "revenue_kurus": [
+      6855136591,
+      6855136591
+    ]
+  }
+}
